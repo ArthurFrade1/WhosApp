@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhosApp</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth-view" class="auth">
+  <form id="auth-form" class="card" autocomplete="on">
+    <h1>WhosApp</h1>
+    <div class="tabs">
+      <button type="button" id="tab-login" class="active">Entrar</button>
+      <button type="button" id="tab-register">Cadastrar</button>
+    </div>
+    <label>Usuário <input id="auth-username" required minlength="3" maxlength="32" autocomplete="username"></label>
+    <label>Senha <input id="auth-password" type="password" required minlength="6" maxlength="72" autocomplete="current-password"></label>
+    <button type="submit" id="auth-submit" class="primary">Entrar</button>
+    <p id="auth-msg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<section id="chat-view" class="chat hidden">
+  <aside id="sidebar">
+    <header>
+      <strong id="me-name"></strong>
+      <span id="conn" class="conn off" title="Conexão"></span>
+      <button id="logout" class="link">Sair</button>
+    </header>
+    <div class="side-actions">
+      <button id="new-group-btn" class="primary small">+ Novo grupo</button>
+    </div>
+    <h2>Conversas</h2>
+    <ul id="conv-list" class="list"></ul>
+    <h2>Contatos</h2>
+    <input id="contact-search" type="search" placeholder="Buscar usuários…">
+    <ul id="contact-list" class="list"></ul>
+  </aside>
+
+  <main id="main">
+    <header id="conv-header">
+      <button id="back" class="link">←</button>
+      <span id="conv-title">Selecione uma conversa</span>
+    </header>
+    <div id="messages" class="messages"></div>
+    <form id="send-form" class="send hidden">
+      <input id="msg-input" placeholder="Digite uma mensagem…" maxlength="4000" autocomplete="off">
+      <button class="primary" type="submit">Enviar</button>
+    </form>
+  </main>
+</section>
+
+<div id="group-modal" class="modal hidden">
+  <form id="group-form" class="card">
+    <h2>Novo grupo</h2>
+    <label>Nome <input id="group-name" required maxlength="100"></label>
+    <div>Participantes</div>
+    <ul id="group-members" class="list pick"></ul>
+    <p id="group-msg" class="msg"></p>
+    <div class="row">
+      <button type="button" id="group-cancel">Cancelar</button>
+      <button type="submit" class="primary">Criar</button>
+    </div>
+  </form>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
